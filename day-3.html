@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Wednesday</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #6a3d9e 0%, #4a2470 45%, #2c1245 100%);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sparkle {
+    position: fixed;
+    background: #e8cfff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .hint {
+    color: #e6cdfa;
+    font-size: 14px;
+    margin-bottom: 22px;
+    opacity: 0.85;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .scene {
+    width: 440px;
+    max-width: 92vw;
+    height: 580px;
+    perspective: 1600px;
+    z-index: 2;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f0ff 100%);
+    border-radius: 26px;
+    box-shadow: 0 30px 70px rgba(30, 10, 50, 0.55), 0 0 0 1px rgba(200, 160, 235, 0.4);
+    text-align: center;
+    overflow-y: auto;
+    padding: 60px 40px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .face.back {
+    transform: rotateY(180deg);
+    justify-content: flex-start;
+    padding-top: 50px;
+  }
+
+  .tap-note {
+    color: #a870c9;
+    font-size: 13px;
+    margin-top: 24px;
+    font-style: italic;
+  }
+
+  .heart-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    position: relative;
+  }
+
+  .heart-glow {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,110,230,0.45) 0%, transparent 70%);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  .heart {
+    position: relative;
+    animation: heartbeat 2.4s ease-in-out infinite;
+    transform-origin: center;
+    filter: drop-shadow(0 8px 16px rgba(140, 60, 200, 0.4));
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+    60% { transform: scale(1); }
+  }
+
+  .heart-shape { fill: #9b4fd9; }
+  .heart-shape-inner { fill: #c084ea; }
+
+  .front-sub {
+    font-size: 14px;
+    color: #a870c9;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .front-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #6a1f8c;
+    margin: 8px 0 18px;
+    letter-spacing: 0.5px;
+  }
+
+  .divider-orn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 22px;
+  }
+  .divider-orn::before,
+  .divider-orn::after {
+    content: '';
+    height: 1px;
+    width: 46px;
+    background: #d8b6e8;
+  }
+  .divider-orn span {
+    color: #9b4fd9;
+    font-size: 14px;
+  }
+
+  p.message {
+    color: #4a2f57;
+    font-size: 16.5px;
+    line-height: 1.9;
+    text-align: left;
+    margin: 0 0 16px;
+    opacity: 0;
+    animation: fadeInText 0.9s ease forwards;
+  }
+
+  p.message:nth-of-type(1) { animation-delay: 0.3s; }
+  p.message:nth-of-type(2) { animation-delay: 1.0s; }
+  p.message:nth-of-type(3) { animation-delay: 1.7s; }
+
+  @keyframes fadeInText {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .signature {
+    font-size: 15px;
+    color: #6a1f8c;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 8px;
+    opacity: 0;
+    animation: fadeInText 0.9s ease forwards;
+    animation-delay: 2.3s;
+  }
+</style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="card" id="card">
+
+      <!-- FRONT -->
+      <div class="face front">
+        <div class="heart-stage">
+          <div class="heart-glow"></div>
+          <svg class="heart" width="120" height="110" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+            <path class="heart-shape" d="M60,100 C20,70 0,45 0,25 C0,5 18,-5 32,5 C42,12 52,22 60,35 C68,22 78,12 88,5 C102,-5 120,5 120,25 C120,45 100,70 60,100 Z"/>
+            <path class="heart-shape-inner" d="M60,80 C35,60 22,42 22,26 C22,14 33,8 41,14 C48,19 55,26 60,35 C65,26 72,19 79,14 C87,8 98,14 98,26 C98,42 85,60 60,80 Z"/>
+          </svg>
+        </div>
+
+        <div class="front-sub">good morning</div>
+        <div class="front-title">Happy Wednesday</div>
+
+        <div class="divider-orn"><span>♥</span></div>
+
+        <p class="tap-note">click to open</p>
+      </div>
+
+      <!-- BACK -->
+      <div class="face back">
+        <div class="front-sub">for you, love</div>
+        <div class="divider-orn"><span>♥</span></div>
+
+        <p class="message">
+          Gumising ka nang may ngiti today. I hope you always remember that you have your one and only supporter, and that you're someone truly special to me.
+        </p>
+
+        <p class="message">
+          I'll always be here — cheering for you, supporting you, believing in you. I know these past few days have been heavy, but I know you're a brave woman who never stops fighting.
+        </p>
+
+        <p class="message">
+          Have a good day, love. Take care always.
+        </p>
+
+        <div class="signature">— always your no. 1 supporter 💜</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('card');
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+    });
+
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const size = 2 + Math.random() * 3;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDuration = (2 + Math.random() * 3) + 's';
+      s.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>
